@@ -16,7 +16,6 @@ from __future__ import annotations
 import logging
 import threading
 import time
-from datetime import datetime, timedelta, timezone
 from typing import Any, Optional
 
 import httpx
@@ -25,8 +24,6 @@ from backend.db import Setting
 from backend.device_client import ensure_device_token
 
 logger = logging.getLogger("board-manager")
-
-CST = timezone(timedelta(hours=8))
 
 #: Ignore drift under three minutes: NTP jitter and clock granularity are not
 #: worth a control command, and the ordering of records is unaffected.
@@ -48,31 +45,49 @@ def _skew(msg_ts: Any) -> Optional[int]:
     return int(time.time()) - ts
 
 
-def _send_now(ip: str, token: str, when: int) -> None:
-    """Set board time to Beijing wall clock with tz +8 and NTP enabled."""
-    local = datetime.fromtimestamp(when, CST).strftime("%Y%m%d%H%M%S")
+def _check_and_correct(ip: str, token: str) -> None:
+    """Read the live board clock before deciding whether it needs correction."""
     try:
-        httpx.get(
-            f"http://{ip}/ctrl",
-            params={"token": token, "cmd": "now", "p1": local, "p2": 15, "p3": 8},
-            timeout=8,
-            transport=httpx.HTTPTransport(local_address="0.0.0.0"),
-        )
+        with httpx.Client(timeout=8, trust_env=False) as client:
+            response = client.get(f"http://{ip}/ctrl", params={"token": token, "cmd": "stat"})
+            response.raise_for_status()
+            stat = response.json()
+            skew = _skew(stat.get("msgTs"))
+            if stat.get("code") != 0 or skew is None:
+                raise ValueError("board time check failed")
+            if abs(skew) <= SKEW_LIMIT_SECONDS:
+                logger.info("board clock checked ip=%s skew=%ss", ip, skew)
+                return
+            logger.warning("board clock off by %ss, resyncing ip=%s", skew, ip)
+            response = client.get(
+                f"http://{ip}/ctrl",
+                params={"token": token, "cmd": "now", "p1": str(int(time.time()))},
+            )
+            response.raise_for_status()
+            result = response.json()
+            if result.get("code") != 0 or result.get("type") != 402:
+                raise ValueError("board did not confirm time update")
+            response = client.get(f"http://{ip}/ctrl", params={"token": token, "cmd": "stat"})
+            response.raise_for_status()
+            stat = response.json()
+            skew = _skew(stat.get("msgTs"))
+            if stat.get("code") != 0 or skew is None or abs(skew) > SKEW_LIMIT_SECONDS:
+                raise ValueError("board time verification failed")
+            logger.info("board clock resync verified ip=%s skew=%ss", ip, skew)
     except Exception:
-        logger.debug("clock resync failed for %s", ip, exc_info=True)
+        logger.warning("board clock resync failed ip=%s", ip, exc_info=True)
 
 
-def maybe_fix(db, device, msg_ts: Any) -> bool:
+def maybe_fix(db, device, msg_ts: Any, *, online: bool = False) -> bool:
     """Resync ``device`` when a live push shows its clock has drifted.
 
-    Returns True only when a correction was actually dispatched, so the
-    caller can schedule a one-shot history catch-up for a push that may have
-    been dropped while the board's clock was wrong.
+    Returns True when a background check was scheduled. The caller can then
+    schedule a one-shot history catch-up around a potentially incorrect clock.
     """
     if device is None:
         return False
     skew = _skew(msg_ts)
-    if skew is None or abs(skew) <= SKEW_LIMIT_SECONDS:
+    if not online and (skew is None or abs(skew) <= SKEW_LIMIT_SECONDS):
         return False
     now = int(time.time())
     dev_key = device.devId or str(device.id)
@@ -93,9 +108,9 @@ def maybe_fix(db, device, msg_ts: Any) -> bool:
     except Exception:
         logger.debug("clock guard token failed", exc_info=True)
         return False
-    logger.warning("board clock off by %ss, resyncing dev=%s", skew, dev_key)
+    logger.info("board clock check scheduled dev=%s online=%s push_skew=%s", dev_key, online, skew)
     threading.Thread(
-        target=_send_now, args=(device.ip, token, now), daemon=True
+        target=_check_and_correct, args=(device.ip, token), daemon=True
     ).start()
     return True
 def _get(db, key: str, default: str = "") -> str:

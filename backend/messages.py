@@ -763,11 +763,11 @@ def ingest_push(db: Session, data: Dict[str, Any], source_ip: str = "") -> Dict[
         try:
             from backend import clockguard
 
-            clock_fixed = bool(clockguard.maybe_fix(db, device, data.get("msgTs")))
+            clock_fixed = bool(clockguard.maybe_fix(db, device, data.get("msgTs"), online=msg_type == 100))
         except Exception:
             logger.debug("clock guard hook failed", exc_info=True)
         if clock_fixed:
-            # The board's clock was wrong for this push, so message(s) around
+            # This push may have a wrong timestamp, so message(s) around
             # it may also have been dropped. One event-driven catch-up is
             # enough; the scheduled poller is not involved.
             _schedule_history_catchup(device, delay=5)

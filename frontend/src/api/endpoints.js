@@ -1,5 +1,10 @@
 import { api } from './client'
 
+export function fetchKeepalive() { return api.get('/api/keepalive') }
+export function saveKeepalive(deviceId, slot, payload) {
+  return api.put(`/api/keepalive/${deviceId}/${slot}`, payload)
+}
+
 export async function loginApi(password) {
   const response = await api.post('/api/login', { username: 'admin', password })
   return response.data || {}

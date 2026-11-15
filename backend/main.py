@@ -418,6 +418,7 @@ async def lifespan(app: FastAPI):
     _messages_task: Optional["asyncio.Task"] = None
     _simguard_task: Optional["asyncio.Task"] = None
     _push_task: Optional["asyncio.Task"] = None
+    _keepalive_task: Optional["asyncio.Task"] = None
     if _BACKGROUND_WORKER:
         # FIX(P1#12): periodic cleanup task for finished scans, expired tokens,
         # rate-limit events and stale device rows.
@@ -432,11 +433,19 @@ async def lifespan(app: FastAPI):
         # 推送失败重试队列：Bark 挂了也能在一小时内补发。
         from backend.pushhealth import push_retry_loop as _push_retry_loop
         _push_task = asyncio.create_task(_push_retry_loop())
+        from backend.keepalive import keepalive_loop
+        _keepalive_task = asyncio.create_task(keepalive_loop())
     else:
         logger.info("background tasks disabled on this listener (BMWORKER=0)")
     try:
         yield
     finally:
+        if _keepalive_task:
+            _keepalive_task.cancel()
+            try:
+                await _keepalive_task
+            except (asyncio.CancelledError, Exception):
+                pass
         if _simguard_task:
             _simguard_task.cancel()
             try:
@@ -1000,6 +1009,8 @@ app.include_router(messages_router)
 app.include_router(recordings_router)
 app.include_router(control_router)
 app.include_router(contacts_router)
+from backend.keepalive import router as keepalive_router
+app.include_router(keepalive_router)
 
 from backend.routes import overview as _overview_routes  # noqa: E402
 app.include_router(_overview_routes.router)
