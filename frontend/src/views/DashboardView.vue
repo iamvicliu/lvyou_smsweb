@@ -18,7 +18,6 @@
         <StatsGrid
           :online="onlineCount"
           :offline="offlineCount"
-          :total="devicesStore.devicesTotal"
           :sim-count="devicesStore.numbersTotal"
           :sim-bad="overview.sims ? overview.sims.bad : 0"
           :today-in="overview.today ? overview.today.sms_in : 0"
@@ -28,6 +27,10 @@
     <section class="device-panel">
       <div class="panel-head">
         <span class="panel-title">设备 <b>{{ devicesStore.devicesTotal }}</b></span>
+        <div class="mode-tabs" aria-label="设备显示方式">
+          <button :class="['mode-tab', { active: deviceView === 'cards' }]" @click="deviceView = 'cards'">设备卡片</button>
+          <button :class="['mode-tab', { active: deviceView === 'numbers' }]" @click="deviceView = 'numbers'">号码列表</button>
+        </div>
         <div class="panel-filters">
           <input v-model="searchText" class="search-input" placeholder="搜索设备 / IP / MAC / 号码" />
           <select v-model="groupFilter" class="filter-select">
@@ -35,7 +38,7 @@
             <option v-for="g in uniqueGroups.filter(x => x !== 'all')" :key="g" :value="g">{{ groupLabel(g) }}</option>
           </select>
         </div>
-        <label class="panel-select">
+        <label v-if="deviceView === 'cards'" class="panel-select">
           <span :class="['checkbox', { checked: allSelected, partial: currentPageSelectedCount > 0 && !allSelected }]">{{ allSelected ? '✓' : (currentPageSelectedCount > 0 ? '−' : '') }}</span>
           <input
             type="checkbox"
@@ -50,7 +53,7 @@
 
       <!-- The batch bar only exists while something is selected; otherwise the
            panel stays a single quiet block. -->
-      <div v-if="selectedCount > 0" class="panel-actions">
+      <div v-if="deviceView === 'cards' && selectedCount > 0" class="panel-actions">
         <button class="toolbar-btn" title="批量设置板子的 WiFi" @click="openWifiModal">设置 WiFi</button>
         <button class="toolbar-btn" title="批量检查并升级板子固件" @click="openOtaModal">升级固件</button>
         <button class="toolbar-btn" title="批量读取和修改板子配置" @click="openConfigModal">批量改配置</button>
@@ -63,6 +66,7 @@
       </div>
 
       <DeviceGrid
+        v-if="deviceView === 'cards'"
         :devices="filteredDevices"
         :latest-firmware="latestFirmware"
         :selected-ids="selectedIds"
@@ -76,7 +80,10 @@
         @move-down="moveDeviceDown"
       />
 
+      <NumbersTable v-else />
+
       <Pagination
+        v-if="deviceView === 'cards'"
         flush
         :page="devicesStore.devicesPage"
         :pages="devicesStore.devicesPages"
@@ -84,6 +91,7 @@
         :total="devicesStore.devicesTotal"
         @change="devicesStore.setDevicesPage"
       />
+      <Pagination v-else flush :page="devicesStore.numbersPage" :pages="devicesStore.numbersPages" :page-size="devicesStore.numbersPageSize" :total="devicesStore.numbersTotal" @change="devicesStore.setNumbersPage" />
     </section>
       </div>
 
@@ -155,7 +163,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
 import {
@@ -170,6 +178,7 @@ import AppHeader from '../components/AppHeader.vue'
 import StatsGrid from '../components/StatsGrid.vue'
 import MessagePanel from '../components/MessagePanel.vue'
 import DeviceGrid from '../components/DeviceGrid.vue'
+import NumbersTable from '../components/NumbersTable.vue'
 import Pagination from '../components/Pagination.vue'
 import LiveSmsFeed from '../components/LiveSmsFeed.vue'
 import HomeCallAlert from '../components/HomeCallAlert.vue'
@@ -234,6 +243,8 @@ async function refreshAll() {
 
 const router = useRouter()
 const route = useRoute()
+const deviceView = ref(route.query.view === 'numbers' ? 'numbers' : 'cards')
+watch(() => route.query.view, value => { if (value === 'numbers') deviceView.value = 'numbers' })
 const authStore = useAuthStore()
 const devicesStore = useDevicesStore()
 const scanStore = useScanStore()
@@ -407,8 +418,8 @@ async function handleLogout() {
 // Keyboard shortcuts
 const shortcuts = {
   'Ctrl+K': () => document.querySelector('.search-input')?.focus(),
-  'Space': () => toggleSelectAll(),
-  'Delete': () => { if (selectedCount.value > 0) batchDeleteSelected() },
+  'Space': () => { if (deviceView.value === 'cards') toggleSelectAll() },
+  'Delete': () => { if (deviceView.value === 'cards' && selectedCount.value > 0) batchDeleteSelected() },
   'r': () => refreshAll(),
   // Close the topmost dialog that exposes a close button; confirm/prompt
   // dialogs handle Escape themselves and have no close button.

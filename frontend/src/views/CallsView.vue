@@ -47,6 +47,8 @@
         </button>
       </div>
 
+      <div v-if="loadError" class="load-error" role="alert"><span>{{ loadError }}</span><button class="toolbar-btn" @click="reload">重试</button></div>
+
       <div class="records-scroll records-table-only">
         <table v-if="items.length" class="records-table cols-8">
           <thead>
@@ -93,7 +95,7 @@
             </template>
           </tbody>
         </table>
-        <div v-else class="empty-row">
+        <div v-else-if="!loadError" class="empty-row">
           <span v-if="loading" class="spinner spinner-muted"></span>
           <span>{{ loading ? '正在读取通话记录…' : '暂无通话记录' }}</span>
         </div>
@@ -177,6 +179,7 @@ function contactName(phone) {
 }
 
 const loading = ref(true)
+const loadError = ref('')
 const syncing = ref(false)
 const exporting = ref(false)
 const q = ref('')
@@ -234,6 +237,7 @@ async function removeRecording(row) {
 
 async function load() {
   loading.value = true
+  loadError.value = ''
   try {
     const data = await fetchCallHistory({
       page: page.value,
@@ -246,6 +250,8 @@ async function load() {
     total.value = data.total || 0
     pages.value = data.pages || 0
     await markRecordsSeen('calls')
+  } catch (e) {
+    loadError.value = typeof e.response?.data?.detail === 'string' ? e.response.data.detail : '读取通话记录失败，请重试'
   } finally {
     loading.value = false
   }

@@ -14,6 +14,7 @@
     <section class="records-panel contacts-panel">
       <div class="panel-head">
         <span class="panel-title">通讯录 <b>{{ contacts.length }}</b></span>
+        <button class="toolbar-btn" @click="router.push('/settings')">返回设置</button>
         <div class="panel-filters">
           <input v-model="q" class="search-input" placeholder="搜索姓名 / 号码 / 备注" />
         </div>
@@ -26,6 +27,7 @@
         <button class="toolbar-btn" title="添加一个联系人和他的号码" @click="openCreate">添加联系人</button>
       </div>
 
+      <div v-if="loadError" class="load-error" role="alert"><span>{{ loadError }}</span><button class="toolbar-btn" @click="reload">重试</button></div>
       <div v-if="filtered.length" class="contact-grid">
         <article v-for="contact in filtered" :key="contact.id" class="contact-card">
           <div class="contact-head">
@@ -59,7 +61,7 @@
           </div>
         </article>
       </div>
-      <div v-else class="empty-row">
+      <div v-else-if="!loadError" class="empty-row">
         <span v-if="loading" class="spinner spinner-muted"></span>
         <span>{{ loading ? '正在读取联系人…' : (q || onlyFavorite ? '没有匹配的联系人' : '还没有联系人，点右上角「添加联系人」') }}</span>
       </div>
@@ -104,6 +106,7 @@ const toast = useToast()
 const q = ref('')
 const onlyFavorite = ref(false)
 const loading = ref(true)
+const loadError = ref('')
 const saving = ref(false)
 const saveError = ref('')
 const showModal = ref(false)
@@ -128,10 +131,11 @@ function initial(name) {
 
 async function reload() {
   loading.value = true
+  loadError.value = ''
   try {
     await contactsStore.load(true)
   } catch (e) {
-    toast.showToast(errText(e, '读取通讯录失败'), 'error')
+    loadError.value = errText(e, '读取通讯录失败')
   } finally {
     loading.value = false
   }

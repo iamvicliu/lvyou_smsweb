@@ -28,7 +28,7 @@
               v-model="row.phone"
               class="form-input"
               inputmode="tel"
-              :placeholder="index === 0 ? '手机号' : '再加一个号码'"
+              :placeholder="index === 0 ? '号码，可填写国家区号，如 +86' : '再加一个号码'"
               :disabled="loading"
             />
             <button

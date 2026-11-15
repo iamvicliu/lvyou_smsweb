@@ -60,6 +60,8 @@
         </button>
       </div>
 
+      <div v-if="loadError" class="load-error" role="alert"><span>{{ loadError }}</span><button class="toolbar-btn" @click="reload">重试</button></div>
+
       <template v-if="mode === 'list'">
         <div class="records-scroll records-table-only">
           <table v-if="items.length" class="records-table">
@@ -98,7 +100,7 @@
               </tr>
             </tbody>
           </table>
-          <div v-else class="empty-row">
+          <div v-else-if="!loadError" class="empty-row">
             <span v-if="loading" class="spinner spinner-muted"></span>
             <span>{{ loading ? '正在读取短信记录…' : '暂无短信记录' }}</span>
           </div>
@@ -159,7 +161,7 @@
               <span class="thread-count" :title="`共 ${t.total} 条，其中收到 ${t.received} 条`">{{ t.total }}</span>
             </span>
           </button>
-          <div v-if="!threads.length" class="empty-row">
+          <div v-if="!threads.length && !loadError" class="empty-row">
             <span v-if="loading" class="spinner spinner-muted"></span>
             <span>{{ loading ? '正在读取会话…' : '暂无短信记录' }}</span>
           </div>
@@ -182,7 +184,8 @@
               <div class="bubble-meta">{{ m.sms_time }} · {{ m.device_name }} · {{ maskText(simLabel(m.sim_slot, m.sim_number)) }}</div>
               <div class="bubble">{{ m.content }}</div>
             </div>
-            <div v-if="!threadItems.length" class="empty-row">
+            <div v-if="threadError" class="load-error" role="alert"><span>{{ threadError }}</span><button class="toolbar-btn" @click="openThread(activePhone)">重试</button></div>
+            <div v-else-if="!threadItems.length" class="empty-row">
               <span v-if="threadLoading" class="spinner spinner-muted"></span>
               <span>{{ threadLoading ? '正在读取对话…' : '这个号码还没有记录' }}</span>
             </div>
@@ -233,6 +236,7 @@ function contactName(phone) {
 }
 
 const loading = ref(true)
+const loadError = ref('')
 const syncing = ref(false)
 const exporting = ref(false)
 const mode = ref('list')
@@ -256,6 +260,7 @@ const threadPages = ref(0)
 const activePhone = ref(null)
 const threadItems = ref([])
 const threadLoading = ref(true)
+const threadError = ref('')
 const threadOpenMobile = ref(false)
 
 function toggleExpand(id) {
@@ -272,6 +277,7 @@ function setMode(next) {
 
 async function load() {
   loading.value = true
+  loadError.value = ''
   try {
     const data = await fetchSmsHistory({
       page: page.value,
@@ -284,6 +290,8 @@ async function load() {
     total.value = data.total || 0
     pages.value = data.pages || 0
     await markRecordsSeen('sms')
+  } catch (e) {
+    loadError.value = typeof e.response?.data?.detail === 'string' ? e.response.data.detail : '读取短信记录失败，请重试'
   } finally {
     loading.value = false
   }
@@ -291,6 +299,7 @@ async function load() {
 
 async function loadThreads() {
   loading.value = true
+  loadError.value = ''
   try {
     const data = await fetchSmsThreads({
       page: threadPage.value,
@@ -302,6 +311,8 @@ async function loadThreads() {
     threadTotal.value = data.total || 0
     threadPages.value = data.pages || 0
     await markRecordsSeen('sms')
+  } catch (e) {
+    loadError.value = typeof e.response?.data?.detail === 'string' ? e.response.data.detail : '读取短信记录失败，请重试'
   } finally {
     loading.value = false
   }
@@ -311,11 +322,13 @@ async function openThread(phone) {
   activePhone.value = phone
   threadOpenMobile.value = true
   threadLoading.value = true
+  threadError.value = ''
   try {
     const data = await fetchSmsThread({ phone, deviceId: deviceId.value })
     threadItems.value = data.items || []
-  } catch {
+  } catch (e) {
     threadItems.value = []
+    threadError.value = typeof e.response?.data?.detail === 'string' ? e.response.data.detail : '读取对话失败，请重试'
   } finally {
     threadLoading.value = false
   }

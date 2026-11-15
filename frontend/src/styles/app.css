@@ -892,3 +892,5 @@ select.form-input { padding-right: 38px; }
   .cards-grid { grid-template-columns: 1fr; }
   .detail-grid { grid-template-columns: 1fr; }
 }
+
+.load-error { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:12px 0; padding:10px 12px; color:var(--danger); background:var(--danger-glow); border-radius:var(--radius-md); font-size:13px; }

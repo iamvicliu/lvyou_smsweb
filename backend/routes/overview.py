@@ -23,6 +23,11 @@ SIM_WARN = ("启动", "搜索", "注册中", "初始化", "飞行")
 
 
 def _sim_tone(*values: Any) -> str:
+    # A slot explicitly reported empty must not become abnormal because an
+    # old number/remark happens to contain an error keyword.
+    operator = str(values[0] or "").lower() if values else ""
+    if any(k in operator for k in ("无卡", "未插卡", "未检测到卡")):
+        return ""
     text = " ".join(str(v or "") for v in values).lower()
     if not text.strip():
         return ""

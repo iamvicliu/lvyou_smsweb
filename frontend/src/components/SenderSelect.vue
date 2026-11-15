@@ -26,7 +26,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import CustomSelect from './CustomSelect.vue'
-import { maskText } from '../utils/format'
+import { maskText, operatorLabel } from '../utils/format'
 
 const props = defineProps({
   numbers: { type: Array, default: () => [] },
@@ -84,7 +84,7 @@ const slotOptions = computed(() => {
       number: entry?.number || '',
       label: `卡${slot}`,
       title: entry
-        ? `${entry.number}${entry.operator ? ' · ' + entry.operator : ''}`
+        ? `${entry.number}${operatorLabel(entry.operator) ? ' · ' + operatorLabel(entry.operator) : ''}`
         : `卡槽 ${slot} 没有登记号码`
     }
   })

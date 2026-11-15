@@ -18,9 +18,7 @@ const routes = [
   },
   {
     path: '/numbers',
-    name: 'Numbers',
-    component: () => import('../views/NumbersView.vue'),
-    meta: { requiresAuth: true }
+    redirect: { path: '/dashboard', query: { view: 'numbers' } }
   },
   {
     path: '/contacts',

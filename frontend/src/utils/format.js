@@ -30,10 +30,10 @@ export function simLabel(slot, number) {
 }
 
 // The board's SIM status string usually carries the signal at the end
-// ("电信(46011) 69%"). Every view renders the signal as its own badge, so
-// drop the duplicate here instead of showing "69%" twice.
+// ("电信(46011) 69%"). Hide network codes and duplicate signal percentages
+// in labels while leaving the original device data untouched.
 export function operatorLabel(op) {
-  return String(op || '').replace(/\s*\d{1,3}\s*%\s*$/, '').trim()
+  return String(op || '').replace(/\s*[（(]\d{5,6}[）)]/g, '').replace(/\s*\d{1,3}\s*%\s*$/, '').trim()
 }
 
 // The number field doubles as a note field ("13900000000电信米粉"), so split

@@ -268,7 +268,9 @@ const slotViews = computed(() => {
       state: row ? row.state : '',
       signal: row ? row.signal : -1,
       operator: operatorLabel(row ? row.operator : deviceOperators[slot - 1]),
-      number: row ? row.number : deviceNumbers[slot - 1],
+      // The health response is only a snapshot. Keep the editable draft as
+      // the source of truth so a status refresh cannot overwrite typing.
+      number: deviceNumbers[slot - 1],
       net_mode: row ? row.net_mode : '',
       net_enabled: row ? row.net_enabled : null
     }

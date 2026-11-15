@@ -3,6 +3,8 @@ import json
 import unittest
 from unittest.mock import patch
 
+import httpx
+from fastapi import HTTPException
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from backend.db import Base, Device, Setting, SmsJob
@@ -59,6 +61,14 @@ class KeepaliveTests(unittest.TestCase):
         with patch.object(k, 'smssenddirect') as send:
             k.process_due(self.db, dt.date(2027, 1, 1))
         send.assert_not_called()
+
+    def test_offline_board_returns_specific_error_without_enabling(self):
+        payload = k.ConfigIn(enabled=True, last_use=dt.date(2026, 1, 31), recipient='12345678901')
+        with patch.object(k, 'slot_identity', side_effect=httpx.ConnectError('offline')):
+            with self.assertRaises(HTTPException) as caught:
+                k.save_keepalive(1, 1, payload, self.db)
+        self.assertIn('无法连接板子', caught.exception.detail)
+        self.assertFalse(k.read_config(self.db, 1, 1).get('enabled', False))
 
 
 if __name__ == '__main__':

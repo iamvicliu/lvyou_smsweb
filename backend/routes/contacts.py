@@ -32,19 +32,30 @@ _PHONE = re.compile(r"^\+?\d{5,20}$")
 
 
 def normalize_phone(value: Any) -> str:
-    """Canonical form: no separators, and mainland +86 folded away.
-
-    Boards report one line as 13…, 8613…, +8613… or 008613…, so storing the
-    bare eleven digits is what keeps every lookup stable.
-    """
+    """Preserve an explicitly entered international prefix for sending."""
     phone = _STRIP.sub("", str(value or "").strip())
     if phone.startswith("00"):
         phone = "+" + phone[2:]
-    if phone.startswith("+86") and len(phone) == 14:
-        phone = phone[3:]
     elif phone.startswith("86") and len(phone) == 13:
-        phone = phone[2:]
+        phone = "+" + phone
     return phone
+
+
+def phone_key(phone: str) -> str:
+    """Use a canonical comparison key without changing the stored number."""
+    value = normalize_phone(phone)
+    if value.startswith("+86") and len(value) == 14:
+        return value[3:]
+    return value
+
+
+def phone_variants(phone: str) -> set[str]:
+    key = phone_key(phone)
+    if len(key) == 11 and key.isdigit():
+        return {key, "+86" + key, "86" + key, "0086" + key}
+    if key.startswith("+"):
+        return {key, "00" + key[1:]}
+    return {key}
 
 
 def _masked(phone: str) -> str:
@@ -90,9 +101,10 @@ def _clean(db: Session, payload: ContactIn, cid: Optional[int] = None) -> Tuple[
             continue
         if not _PHONE.match(phone):
             raise HTTPException(status_code=400, detail=f"号码格式不对：{_masked(phone)}")
-        if phone in seen:
+        canonical = phone_key(phone)
+        if canonical in seen:
             raise HTTPException(status_code=400, detail=f"同一个号码填了两次：{_masked(phone)}")
-        seen.add(phone)
+        seen.add(canonical)
         label = str(row.label or "").strip()[:16] or "手机"
         phones.append((phone, label))
 
@@ -101,7 +113,8 @@ def _clean(db: Session, payload: ContactIn, cid: Optional[int] = None) -> Tuple[
     if len(phones) > MAX_PHONES:
         raise HTTPException(status_code=400, detail=f"一个联系人最多 {MAX_PHONES} 个号码")
 
-    query = db.query(ContactPhone).filter(ContactPhone.phone.in_([p for p, _ in phones]))
+    variants = set().union(*(phone_variants(p) for p, _ in phones))
+    query = db.query(ContactPhone).filter(ContactPhone.phone.in_(variants))
     if cid is not None:
         query = query.filter(ContactPhone.contact_id != cid)
     clash = query.first()

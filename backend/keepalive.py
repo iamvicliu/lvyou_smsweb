@@ -50,8 +50,13 @@ def slot_identity(db, device, slot):
         data = resp.json()
     info = data.get('slotInfo') or {}
     identity = str(info.get(f'sim{slot}_iccId') or '').strip()
-    if data.get('code') != 0 or info.get(f'slot{slot}_sta') != 'OK' or not identity:
-        raise ValueError('无法确认卡槽已就绪及 SIM 身份')
+    if data.get('code') != 0:
+        raise ValueError('板子没有返回有效状态')
+    state = str(info.get(f'slot{slot}_sta') or '')
+    if state != 'OK':
+        raise ValueError('卡槽尚未就绪，请检查插卡和网络状态')
+    if not identity:
+        raise ValueError('板子未返回 SIM 卡身份，无法绑定卡片')
     return hashlib.sha256(identity.encode()).hexdigest()
 
 
@@ -135,9 +140,17 @@ def save_keepalive(device_id: int, slot: int, payload: ConfigIn, db: Session = D
     if payload.enabled:
         try:
             DirectSmsReq(deviceId=device_id, slot=slot, phone=payload.recipient, content=CONTENT)
-            identity = slot_identity(db, device, slot)
         except Exception as exc:
-            raise HTTPException(400, '请检查收件号码，并确保板子在线、卡槽就绪且能识别 SIM 卡') from exc
+            raise HTTPException(400, '收件号码格式不正确，请检查后重试') from exc
+        try:
+            identity = slot_identity(db, device, slot)
+        except (httpx.ConnectError, httpx.ConnectTimeout, httpx.ReadTimeout) as exc:
+            raise HTTPException(400, '无法连接板子，请确认板子在线后重试') from exc
+        except ValueError as exc:
+            raise HTTPException(400, str(exc)) from exc
+        except Exception as exc:
+            log.warning('keepalive SIM verification failed device=%s slot=%s error=%s', device_id, slot, type(exc).__name__)
+            raise HTTPException(400, '无法核验卡槽，请检查板子连接后重试') from exc
     observed_since = old.get('observed_since', 0) if identity == old.get('identity') else int(time.time())
     if not observed_since:
         observed_since = int(time.time())

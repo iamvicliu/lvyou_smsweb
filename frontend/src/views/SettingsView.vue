@@ -13,6 +13,13 @@
 
     <div class="settings-grid">
       <div class="settings-card">
+        <h3>通讯录</h3>
+        <div class="setting-item">
+          <div class="setting-info"><span class="setting-label">联系人与号码</span><span class="setting-desc">管理短信、通话和保号使用的联系人</span></div>
+          <button class="theme-toggle" @click="router.push('/contacts')">管理通讯录</button>
+        </div>
+      </div>
+      <div class="settings-card">
         <h3>界面</h3>
         <div class="setting-item">
           <div class="setting-info">
@@ -950,20 +957,22 @@ onMounted(async () => {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: var(--bg-input);
+  background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 8px 14px;
+  min-height: 36px;
+  padding: 0 16px;
   color: var(--text-primary);
   cursor: pointer;
   font-size: 13px;
   font-weight: 500;
   transition: all var(--transition);
 }
-.theme-toggle:hover {
-  border-color: var(--primary);
+.theme-toggle:hover:not(:disabled) {
+  border-color: var(--border-light);
   background: var(--bg-card-hover);
 }
+.theme-toggle:disabled { opacity: .4; cursor: not-allowed; }
 .theme-icon { font-size: 18px; }
 .shortcut-grid {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 18px;
