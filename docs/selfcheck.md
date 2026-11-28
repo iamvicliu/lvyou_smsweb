@@ -7,7 +7,7 @@
 在仓库根目录执行：
 
 ```bash
-cd /Users/vicliu/Github/lvyou_smsweb
+cd <你的仓库目录>
 ./scripts/selfcheck.sh
 ```
 

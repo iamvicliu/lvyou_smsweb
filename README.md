@@ -198,7 +198,7 @@ frontend/src/
 想确认面板、五块板、信号和记录入库都正常，跑这个只读脚本：
 
 ```bash
-cd /Users/vicliu/Github/lvyou_smsweb
+cd <你的仓库目录>
 ./scripts/selfcheck.sh
 ```
 
