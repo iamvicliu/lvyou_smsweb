@@ -1,5 +1,5 @@
 # ========================================
-# 绿邮X系列内网群控系统 Docker 镜像 v5.0
+# 绿邮群控 Docker 镜像
 # ========================================
 #
 # 优化说明：
@@ -12,7 +12,7 @@
 #     -e BMUIPASS=your_password \
 #     -v ./data:/opt/board-manager/data \
 #     --name lvyou-smsweb \
-#     lovexme/lvyou-smsweb:latest
+#     iamvicliu/lvyou-smsweb:latest
 #
 # 重要提示：
 #   1. 必须使用 --net=host 网络模式，否则无法扫描局域网设备
@@ -44,9 +44,9 @@ RUN pnpm run build
 # ---- 阶段2：最终运行镜像 ----
 FROM python:3.11-slim
 
-ARG VERSION="5.2"
+ARG VERSION="6.0.0"
 
-LABEL maintainer="lovexme"
+LABEL maintainer="iamvicliu"
 LABEL description="绿邮X系列内网群控系统"
 LABEL version="${VERSION}"
 
