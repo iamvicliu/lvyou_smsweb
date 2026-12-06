@@ -358,7 +358,7 @@ onUnmounted(() => { if (timer) clearInterval(timer) })
 .calls-view { padding: 24px; max-width: 1440px; margin: 0 auto; }
 .muted { color: var(--text-muted, #94a3b8); }
 .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-.tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; white-space: nowrap; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 500; white-space: nowrap; }
 .tag.ok { background: var(--success-glow); color: var(--success); }
 .tag.miss { background: var(--danger-glow); color: var(--danger); }
 .tag.warn { background: var(--warning-glow); color: var(--warning); }

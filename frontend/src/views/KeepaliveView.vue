@@ -100,9 +100,9 @@ onMounted(load)
 .card-title { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .card-title strong { font-size: 15px; color: var(--text-primary); }
 .card-number { overflow-wrap: anywhere; }
-.status { flex: none; padding: 2px 8px; border-radius: 999px; background: var(--bg-input); color: var(--text-muted); font-size: 12px; }
+.status { flex: none; padding: 2px 8px; border-radius: var(--radius-sm); background: var(--bg-surface); color: var(--text-muted); font-size: 12px; font-weight: 500; }
 .status.enabled { color: var(--success); background: var(--success-glow); }
-.dates { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--text-secondary); }
+.dates { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 .dates b { color: var(--text-primary); font-weight: 600; }
 .hint, .error { margin: 0; }
 .error { color: var(--danger); font-size: 13px; }

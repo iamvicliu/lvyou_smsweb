@@ -57,7 +57,7 @@ const emit = defineEmits(['change'])
   flex-wrap: wrap;
   gap: 12px;
 }
-.pagination-info { color: var(--text-muted, #64748b); font-size: 13px; }
+.pagination-info { color: var(--text-muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
 .pagination.flush {
   background: none;
   border: none;
@@ -68,25 +68,25 @@ const emit = defineEmits(['change'])
 }
 .pagination-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .pg-btn {
-  background: var(--bg-input, #0f1629);
+  background: var(--bg-surface);
   border: 1px solid var(--border);
-  color: var(--text-primary, #f1f5f9);
-  padding: 6px 14px;
-  border-radius: var(--radius-sm, 6px);
+  color: var(--text-primary);
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
 }
-.pg-btn:hover:not(:disabled) { background: var(--primary); color: white; border-color: var(--primary); transform: translateY(-1px); }
+.pg-btn:hover:not(:disabled) { background: var(--bg-card-hover); border-color: var(--border-light); }
 .pg-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 .pg-current {
   background: var(--primary);
-  color: white;
-  border-radius: var(--radius-sm, 6px);
-  padding: 6px 14px;
-  font-size: 13px;
+  color: var(--primary-fg);
+  border-radius: var(--radius-sm);
+  padding: 5px 12px;
+  font-size: 12.5px;
   font-weight: 600;
-  box-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
+  font-variant-numeric: tabular-nums;
 }
 </style>

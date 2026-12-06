@@ -1,9 +1,9 @@
-import { ref, watch, onMounted } from 'vue'
+import { ref, onMounted } from 'vue'
 
 const STORAGE_KEY = 'theme-preference'
 const DARK_CLASS = 'dark-theme'
 
-const isDark = ref(true)
+const isDark = ref(false)
 
 function applyTheme(dark) {
   if (dark) {
@@ -21,7 +21,7 @@ function loadTheme() {
   if (saved) {
     isDark.value = saved === 'dark'
   } else {
-    isDark.value = window.matchMedia('(prefers-color-scheme: dark)').matches
+    isDark.value = false
   }
   applyTheme(isDark.value)
 }

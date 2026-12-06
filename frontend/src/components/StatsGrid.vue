@@ -25,14 +25,50 @@ defineProps({
 })
 </script>
 <style scoped>
-.stats-bar { display:flex; flex-wrap:wrap; align-items:center; gap:8px 0; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:10px 16px; margin-bottom:14px; }
-.stat-group { display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:0 20px; }
-.stat-group:first-child { padding-left:0; }
-.stat-group + .stat-group { border-left:1px solid var(--border); }
-.group-label { color:var(--text-muted); font-size:12px; font-weight:600; }
-.stat { color:var(--text-secondary); font-size:13px; white-space:nowrap; }
-.stat b { color:var(--text-primary); font-size:15px; }
-.stat b.ok { color:var(--success); }
-.stat b.bad { color:var(--danger); }
-@media (max-width:640px) { .stats-bar { gap:10px; } .stat-group { flex-basis:100%; padding:0; } .stat-group + .stat-group { border-left:0; } .group-label { width:54px; } }
+.stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 9px 14px;
+  margin-bottom: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.stat-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+}
+.stat-group:first-child { padding-left: 0; }
+.stat-group + .stat-group { border-left: 1px solid var(--border); }
+.group-label {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.stat {
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.stat b {
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.stat b.ok { color: var(--success); }
+.stat b.bad { color: var(--danger); }
+@media (max-width: 640px) {
+  .stats-bar { gap: 8px; }
+  .stat-group { flex-basis: 100%; padding: 0; }
+  .stat-group + .stat-group { border-left: 0; }
+  .group-label { width: 52px; }
+}
 </style>

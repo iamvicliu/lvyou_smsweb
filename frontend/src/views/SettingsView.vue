@@ -957,20 +957,25 @@ onMounted(async () => {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: var(--bg-card);
+  background: var(--bg-surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  min-height: 36px;
-  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  min-height: 34px;
+  padding: 0 14px;
   color: var(--text-primary);
   cursor: pointer;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
-  transition: all var(--transition);
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
 }
 .theme-toggle:hover:not(:disabled) {
   border-color: var(--border-light);
   background: var(--bg-card-hover);
+}
+.theme-toggle.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-fg);
 }
 .theme-toggle:disabled { opacity: .4; cursor: not-allowed; }
 .theme-icon { font-size: 18px; }
@@ -1011,13 +1016,15 @@ select.cred-input { padding-right: 30px; }
 .push-health {
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
   margin-top: 10px; padding: 8px 10px;
-  background: var(--bg-hover, rgba(148, 163, 184, 0.1));
-  border-radius: 8px; font-size: 12px; color: var(--text-muted);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md); font-size: 12px; color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
 }
-.push-health b { color: var(--text); font-weight: 600; }
-.push-health b.bad { color: var(--danger, #e5484d); }
-.push-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success, #10b981); }
-.push-dot.warn { background: var(--danger, #e5484d); }
+.push-health b { color: var(--text-primary); font-weight: 600; }
+.push-health b.bad { color: var(--danger); }
+.push-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); }
+.push-dot.warn { background: var(--danger); }
 .mini-btn {
   border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
   border-radius: 6px; padding: 2px 8px; font-size: 12px; cursor: pointer;

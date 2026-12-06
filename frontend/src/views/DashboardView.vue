@@ -493,11 +493,11 @@ onUnmounted(() => {
 .dash-rail {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
   min-width: 0;
   position: sticky;
-  top: 16px;
-  max-height: calc(100vh - 32px);
+  top: 70px;
+  max-height: calc(100vh - 86px);
 }
 /* The feed takes whatever height the send box leaves and scrolls inside it. */
 .dash-rail .feed-rail { flex: 1 1 auto; min-height: 180px; }
@@ -519,5 +519,8 @@ onUnmounted(() => {
   .device-panel { order: 3; }
   .dash-split :deep(.cards-grid) { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
   .dash-rail .feed-rail { max-height: 420px; flex: 0 0 auto; }
+}
+@media (max-width: 640px) {
+  .dashboard { padding: 14px; }
 }
 </style>

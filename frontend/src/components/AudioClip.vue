@@ -161,8 +161,8 @@ onBeforeUnmount(() => {
   transition: color var(--transition), background var(--transition), transform var(--transition);
 }
 .clip-btn svg { width: 15px; height: 15px; }
-.clip-btn.play { background: var(--primary); color: #fff; box-shadow: 0 2px 8px var(--primary-glow); }
-.clip-btn.play:hover { filter: brightness(1.06); transform: scale(1.04); }
+.clip-btn.play { background: var(--primary); color: var(--primary-fg); }
+.clip-btn.play:hover { background: var(--primary-dark); }
 .clip-btn.ghost:hover { color: var(--text-primary); background: var(--bg-input); }
 .clip-btn.danger:hover { color: var(--danger); background: var(--danger-glow); }
 .clip-btn:focus-visible,

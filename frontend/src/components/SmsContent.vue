@@ -66,19 +66,21 @@ async function copy(text) {
   gap: 3px;
   margin: 0 2px;
   padding: 0 6px;
-  border: 1px solid var(--primary, #2563eb);
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--primary, #2563eb) 10%, transparent);
-  color: var(--primary, #2563eb);
+  border: 1px solid var(--border-light);
+  border-radius: 5px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
   font-size: 0.95em;
   font-weight: 600;
   letter-spacing: 0.02em;
   line-height: 1.5;
   cursor: pointer;
   vertical-align: baseline;
+  transition: background-color var(--transition), border-color var(--transition);
 }
-.code-chip:hover { background: color-mix(in srgb, var(--primary, #2563eb) 18%, transparent); }
+.code-chip:hover { background: var(--bg-card-hover); border-color: var(--primary); }
 .code-chip svg { width: 12px; height: 12px; opacity: 0.75; }
 .code-chip:hover svg { opacity: 1; }
 </style>

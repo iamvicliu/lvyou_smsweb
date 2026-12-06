@@ -2,12 +2,12 @@
   <div class="login-container">
     <div class="login-box">
       <div class="login-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z" />
-          <path d="M12 6a2 2 0 100 4 2 2 0 000-4zm-4 8a4 4 0 118 0v1H8v-1z" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="4" width="16" height="16" rx="3" />
+          <path d="M9 9h6M9 13h6M9 17h4" />
         </svg>
       </div>
-      <h1 class="login-title">控制台</h1>
+      <h1 class="login-title">绿邮群控</h1>
       <p class="login-subtitle">请输入密码登录系统</p>
       <div class="login-form">
         <input
@@ -74,82 +74,74 @@ async function handleLogin() {
   justify-content: center;
   min-height: 100vh;
   padding: 20px;
-  background: radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.08) 0%, transparent 60%);
+  background: var(--bg-dark);
 }
 .login-box {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  padding: 44px 40px;
+  padding: 40px 36px;
   width: 100%;
-  max-width: 400px;
+  max-width: 380px;
   text-align: center;
-  box-shadow: var(--shadow-lg);
-  animation: slideUp 0.4s ease-out;
+  animation: slideUp 0.25s ease-out;
 }
 @keyframes slideUp {
-  from { opacity: 0; transform: translateY(16px) scale(0.97); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 .login-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 72px;
-  height: 72px;
-  margin: 0 auto 20px;
-  background: linear-gradient(135deg, rgba(59,130,246,0.15), rgba(59,130,246,0.05));
-  border-radius: var(--radius-lg);
-  color: var(--primary);
-  animation: float 3s ease-in-out infinite;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 18px;
+  background: var(--primary);
+  border-radius: var(--radius-md);
+  color: var(--primary-fg);
 }
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-.login-icon svg { width: 48px; height: 48px; }
-.login-title { font-size: 24px; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.02em; }
-.login-subtitle { color: var(--text-muted); font-size: 14px; margin-bottom: 28px; }
-.login-form { display: flex; flex-direction: column; gap: 14px; }
+.login-icon svg { width: 24px; height: 24px; }
+.login-title { font-size: 20px; font-weight: 600; margin-bottom: 6px; letter-spacing: -0.02em; color: var(--text-primary); }
+.login-subtitle { color: var(--text-muted); font-size: 13px; margin-bottom: 24px; }
+.login-form { display: flex; flex-direction: column; gap: 12px; }
 .login-input {
-  background: var(--bg-input);
+  background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 14px 16px;
-  font-size: 15px;
+  padding: 11px 14px;
+  font-size: 14px;
   color: var(--text-primary);
   outline: none;
   transition: border-color var(--transition), box-shadow var(--transition);
 }
 .login-input:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-glow);
+  box-shadow: 0 0 0 2px var(--primary-glow);
 }
 .login-button {
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  color: white;
+  background: var(--primary);
+  color: var(--primary-fg);
   border: none;
   border-radius: var(--radius-md);
-  padding: 14px;
-  font-size: 15px;
-  font-weight: 600;
+  padding: 11px 14px;
+  font-size: 14px;
+  font-weight: 500;
   cursor: pointer;
-  transition: transform var(--transition), box-shadow var(--transition);
+  transition: background-color var(--transition), opacity var(--transition);
 }
 .login-button:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-glow);
+  background: var(--primary-dark);
 }
-.login-button:active:not(:disabled) { transform: translateY(0); }
-.login-button:disabled { opacity: 0.5; cursor: not-allowed; }
+.login-button:disabled { opacity: 0.45; cursor: not-allowed; }
 .login-loading { display: inline-flex; align-items: center; gap: 8px; }
-.login-notice { margin-top: 16px; padding: 10px 14px; border-radius: var(--radius-md); font-size: 13px; animation: fadeIn 0.3s ease-out; }
+.login-notice { margin-top: 14px; padding: 9px 12px; border-radius: var(--radius-md); font-size: 13px; animation: fadeIn 0.2s ease-out; }
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 .notice-ok { background: var(--success-glow); color: var(--success); }
 .notice-err { background: var(--danger-glow); color: var(--danger); }
-.notice-info { background: var(--primary-glow); color: var(--primary); }
+.notice-info { background: var(--bg-surface); color: var(--text-primary); }
 .notice-warn { background: var(--warning-glow); color: var(--warning); }
 </style>

@@ -291,10 +291,9 @@ function openRecords(kind, device) {
   position: absolute;
   top: 10px;
   bottom: 10px;
-  width: 3px;
+  width: 2px;
   border-radius: 2px;
   background: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-glow);
 }
 .device-card.drop-before::before { left: -9px; }
 .device-card.drop-after::after { right: -9px; }

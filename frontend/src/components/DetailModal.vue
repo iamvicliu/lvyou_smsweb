@@ -457,7 +457,7 @@ onMounted(() => {
   padding: 2px 8px; border-radius: 999px; font-size: 11px; white-space: nowrap;
   background: var(--bg-input); color: var(--text-muted); border: 1px solid var(--border);
 }
-.pill.online { color: var(--success); border-color: rgba(16, 185, 129, 0.4); }
+.pill.online { color: var(--success); background: var(--success-glow); border-color: color-mix(in srgb, var(--success) 30%, transparent); }
 .identity {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
   padding-bottom: 14px; border-bottom: 1px solid var(--border);
@@ -513,13 +513,13 @@ onMounted(() => {
   font-family: 'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
 }
 .saved-chip:hover { border-color: var(--primary); color: var(--primary); }
-.reboot { border-color: rgba(239, 68, 68, 0.45); color: var(--danger); }
-.mini { padding: 6px 12px; font-size: 12px; border-radius: 8px; }
-.tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; white-space: nowrap; }
-.tag.ok { background: rgba(16, 185, 129, 0.15); color: #34d399; }
-.tag.warn { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
-.tag.none { background: rgba(245, 158, 11, 0.08); color: var(--warning); opacity: 0.8; }
-.tag.miss { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+.reboot { border-color: color-mix(in srgb, var(--danger) 40%, transparent); color: var(--danger); }
+.mini { padding: 6px 12px; font-size: 12px; border-radius: var(--radius-sm); }
+.tag { display: inline-block; padding: 2px 8px; border-radius: var(--radius-sm); font-size: 11px; font-weight: 500; white-space: nowrap; }
+.tag.ok { background: var(--success-glow); color: var(--success); }
+.tag.warn { background: var(--warning-glow); color: var(--warning); }
+.tag.none { background: var(--bg-surface); color: var(--text-muted); }
+.tag.miss { background: var(--danger-glow); color: var(--danger); }
 .hint { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
 .msg { font-size: 12px; line-height: 1.5; }
 .msg.ok { color: var(--success); }

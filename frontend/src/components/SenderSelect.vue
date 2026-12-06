@@ -141,16 +141,16 @@ watch(
 .slot-chips { display: flex; gap: 8px; flex-shrink: 0; }
 .slot-chip {
   display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
-  min-width: 96px; padding: 4px 10px; cursor: pointer;
-  background: var(--bg-input); border: 1px solid var(--border);
-  border-radius: var(--radius-md); color: var(--text-primary);
-  transition: border-color 0.15s, background 0.15s;
+  min-width: 96px; padding: 5px 10px; cursor: pointer;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); color: var(--text-primary);
+  transition: border-color 0.15s, background-color 0.15s;
 }
-.slot-chip:hover:not(:disabled) { border-color: var(--border-light); }
-.slot-chip.active { border-color: var(--primary); background: var(--primary-glow); }
+.slot-chip:hover:not(:disabled) { border-color: var(--border-light); background: var(--bg-surface); }
+.slot-chip.active { border-color: var(--primary); background: var(--bg-surface); }
 .slot-chip:disabled { opacity: 0.45; cursor: not-allowed; }
 .chip-name { font-size: 11px; color: var(--text-muted); }
-.slot-chip.active .chip-name { color: var(--primary); }
+.slot-chip.active .chip-name { color: var(--text-primary); font-weight: 600; }
 .chip-num {
   font-size: 13px; max-width: 128px;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;

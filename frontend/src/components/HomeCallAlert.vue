@@ -146,30 +146,29 @@ onUnmounted(() => {
   gap: 8px;
   margin: 0 0 14px;
   padding: 12px 14px;
-  border: 1px solid rgba(245, 158, 11, 0.45);
+  border: 1px solid color-mix(in srgb, var(--warning) 40%, transparent);
   border-radius: var(--radius-lg);
-  background: rgba(245, 158, 11, 0.08);
+  background: var(--warning-glow);
 }
 .home-call.ringing { animation: hcRing 2s ease-in-out infinite; }
 @keyframes hcRing {
-  0%, 100% { border-color: rgba(245, 158, 11, 0.45); }
-  50% { border-color: rgba(245, 158, 11, 0.95); }
+  0%, 100% { border-color: color-mix(in srgb, var(--warning) 40%, transparent); }
+  50% { border-color: var(--warning); }
 }
 .hc-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; }
 .hc-head strong { font-size: 14px; color: var(--text-primary); }
 .hc-sub { font-size: 12px; color: var(--text-muted); }
-.hc-all { margin-left: auto; font-size: 12px; color: var(--primary); }
+.hc-all { margin-left: auto; font-size: 12px; color: var(--text-primary); text-decoration: underline; }
 .hc-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--warning, #f59e0b);
-  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.18);
+  background: var(--warning);
 }
 .hc-dot.ring { animation: hcDot 1.2s ease-in-out infinite; }
 @keyframes hcDot {
   0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.35); opacity: 0.65; }
+  50% { transform: scale(1.25); opacity: 0.6; }
 }
 .hc-row {
   display: flex;
@@ -181,24 +180,25 @@ onUnmounted(() => {
   border-radius: var(--radius-md);
   background: var(--bg-card);
 }
-.hc-who { display: flex; align-items: baseline; gap: 6px; font-size: 14px; min-width: 0; }
+.hc-who { display: flex; align-items: baseline; gap: 6px; font-size: 14px; min-width: 0; font-variant-numeric: tabular-nums; }
 .hc-who b { color: var(--text-primary); max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hc-who .muted { font-size: 12px; color: var(--text-muted); }
 .hc-where { font-size: 12px; color: var(--text-secondary); white-space: nowrap; }
 .hc-state {
-  padding: 1px 8px;
-  border-radius: 999px;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
   font-size: 11px;
+  font-weight: 500;
   white-space: nowrap;
 }
-.hc-state.ringing { background: rgba(245, 158, 11, 0.15); color: var(--warning, #f59e0b); }
-.hc-state.answered, .hc-state.dialing { background: var(--success-glow, rgba(16, 185, 129, 0.15)); color: var(--success, #10b981); }
-.hc-elapsed { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+.hc-state.ringing { background: var(--warning-glow); color: var(--warning); }
+.hc-state.answered, .hc-state.dialing { background: var(--success-glow); color: var(--success); }
+.hc-elapsed { font-size: 12px; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .hc-actions { display: flex; gap: 8px; margin-left: auto; }
 .hc-actions .mini { padding: 5px 14px; font-size: 12px; }
 .hc-msg { flex-basis: 100%; font-size: 12px; }
-.hc-msg.ok { color: var(--success, #10b981); }
-.hc-msg.bad { color: var(--danger, #ef4444); }
+.hc-msg.ok { color: var(--success); }
+.hc-msg.bad { color: var(--danger); }
 @media (max-width: 640px) {
   .home-call { padding: 10px 12px; }
   .hc-actions { margin-left: 0; width: 100%; }

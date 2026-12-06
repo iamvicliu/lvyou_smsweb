@@ -273,16 +273,17 @@ onMounted(async () => {
 .contact-head { display: flex; align-items: center; gap: 10px; }
 .contact-avatar {
   flex: none;
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: var(--primary-glow);
-  color: var(--primary);
-  font-size: 16px;
-  font-weight: 700;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 600;
 }
 .contact-title { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .contact-title-name {

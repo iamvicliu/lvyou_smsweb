@@ -455,17 +455,16 @@ onUnmounted(() => { if (timer) clearInterval(timer) })
 .messages-view { padding: 24px; max-width: 1440px; margin: 0 auto; }
 .muted { color: var(--text-muted, #94a3b8); }
 .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-.tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; white-space: nowrap; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 500; white-space: nowrap; }
 .tag.in { background: var(--success-glow); color: var(--success); }
-.tag.out { background: var(--primary-glow); color: var(--primary); }
+.tag.out { background: var(--bg-surface); color: var(--text-secondary); }
 
 /* 列表 / 会话 切换：两个按钮一组，避免和右侧筛选抢位置。 */
 .mode-switch {
   display: inline-flex;
-  padding: 2px;
+  padding: 3px;
   border-radius: 999px;
-  background: var(--bg-input);
-  border: 1px solid var(--border);
+  background: var(--bg-track);
   flex-shrink: 0;
 }
 .mode-switch button {
@@ -473,14 +472,19 @@ onUnmounted(() => { if (timer) clearInterval(timer) })
   background: none;
   color: var(--text-secondary);
   font-size: 12px;
-  padding: 5px 12px;
+  padding: 4px 12px;
   border-radius: 999px;
   cursor: pointer;
 }
 .mode-switch button.active {
-  background: var(--primary);
-  color: #fff;
-  font-weight: 600;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+}
+:global(.dark-theme) .mode-switch button.active {
+  background: #27272c;
+  color: #ffffff;
 }
 
 .threads-layout { display: grid; grid-template-columns: minmax(260px, 360px) 1fr; min-height: 420px; }
@@ -497,8 +501,8 @@ onUnmounted(() => { if (timer) clearInterval(timer) })
   text-align: left;
   cursor: pointer;
 }
-.thread-row:hover { background: var(--bg-card-hover); }
-.thread-row.active { background: var(--primary-glow); }
+.thread-row:hover { background: var(--bg-row-hover); }
+.thread-row.active { background: var(--bg-surface); }
 .thread-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
 .thread-phone { font-size: 13px; font-weight: 600; }
 .thread-preview { font-size: 12px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -533,7 +537,7 @@ onUnmounted(() => { if (timer) clearInterval(timer) })
   white-space: pre-wrap;
   word-break: break-word;
 }
-.bubble-row.out .bubble { background: var(--primary-glow); border-color: transparent; }
+.bubble-row.out .bubble { background: var(--primary); color: var(--primary-fg); border-color: transparent; }
 .thread-placeholder { display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 13px; }
 
 @media (max-width: 860px) {

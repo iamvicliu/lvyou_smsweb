@@ -124,36 +124,36 @@ const contactEntries = computed(() => contactsStore.entries)
 .number-cell .phone-field { flex: 1; min-width: 170px; }
 .number-cell .form-input { padding: 9px 12px; }
 .btn-send {
-  height: 38px;
-  padding: 0 22px;
+  height: 36px;
+  padding: 0 20px;
   border: none;
-  border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  color: white;
-  font-weight: 600;
-  font-size: 14px;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: var(--primary-fg);
+  font-weight: 500;
+  font-size: 13px;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: background-color var(--transition), opacity var(--transition);
 }
-.btn-send:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--shadow-glow); }
-.btn-send:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+.btn-send:hover:not(:disabled) { background: var(--primary-dark); }
+.btn-send:disabled { opacity: 0.4; cursor: not-allowed; }
 .form-textarea {
   grid-column: 1 / -1;
   width: 100%;
   min-height: 52px;
-  background: var(--bg-input);
+  background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
   color: var(--text-primary);
   font-family: inherit;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.5;
   resize: vertical;
   outline: none;
   transition: border-color var(--transition), box-shadow var(--transition);
 }
-.form-textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-glow); }
+.form-textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-glow); }
 @media (max-width: 720px) {
   .send-form { grid-template-columns: 1fr; }
   /* Single column: keep the button after the body text, not between the
