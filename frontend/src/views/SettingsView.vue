@@ -898,10 +898,10 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.settings-view { padding: 24px; max-width: 1440px; margin: 0 auto; }
-.page-title { font-size: 24px; font-weight: 700; margin-bottom: 24px; letter-spacing: -0.02em; }
-.settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
-.settings-card.wide { grid-column: 1 / -1; }
+.settings-view { padding: 22px 20px 56px; max-width: 1040px; margin: 0 auto; }
+.page-title { font-size: 20px; font-weight: 500; margin-bottom: 20px; letter-spacing: -0.01em; }
+.settings-grid { display: flex; flex-direction: column; border-top: 1px solid var(--border-subtle, var(--border)); }
+.settings-card.wide { grid-column: auto; }
 .card-divider { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
 .answer-form { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
 .answer-form .cred-row.compact { min-width: 120px; flex: 0 1 160px; }
@@ -942,29 +942,35 @@ onMounted(async () => {
 }
 .bark-current .mini-btn { grid-column: 2; grid-row: 2; align-self: center; }
 .settings-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 16px 18px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border-subtle, var(--border));
+  border-radius: 0;
+  padding: 20px 0;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 8px 24px;
+  align-items: start;
 }
-.settings-card h3 { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.settings-card > h3 { grid-column: 1; font-size: 12.5px; font-weight: 500; color: var(--text-muted); margin: 0; padding: 2px 0 0; border-bottom: 0; }
+.settings-card > :not(h3) { grid-column: 2; min-width: 0; }
 .setting-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-.setting-info { display: flex; flex-direction: column; gap: 4px; }
-.setting-label { font-size: 13px; font-weight: 500; }
+.setting-info { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
+.setting-label { font-size: 13.5px; font-weight: 400; color: var(--text-primary); }
 .setting-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
 .theme-toggle {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   background: var(--bg-surface);
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
   border-radius: var(--radius-sm);
-  min-height: 34px;
-  padding: 0 14px;
+  height: 30px;
+  padding: 0 12px;
   color: var(--text-primary);
   cursor: pointer;
-  font-size: 12.5px;
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 400;
   transition: background-color var(--transition), border-color var(--transition), color var(--transition);
 }
 .theme-toggle:hover:not(:disabled) {
@@ -1033,6 +1039,10 @@ select.cred-input { padding-right: 30px; }
 .mini-btn.ghost { background: transparent; color: var(--text-muted); }
 .push-error { color: var(--danger); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+@media (max-width: 820px) {
+  .settings-card { grid-template-columns: 1fr; gap: 10px; }
+  .settings-card > h3, .settings-card > :not(h3) { grid-column: 1; }
+}
 @media (max-width: 640px) {
   .settings-view { padding: 14px; }
   .shortcut-grid { grid-template-columns: 1fr; }

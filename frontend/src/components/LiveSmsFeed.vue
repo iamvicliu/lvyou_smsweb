@@ -238,22 +238,23 @@ onUnmounted(() => {
 .feed-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0;
   overflow-y: auto;
   flex: 1;
   min-height: 0;
-  padding: 10px 2px 6px 0;
+  padding: 4px 0;
 }
 .feed-list.empty { justify-content: center; }
 .feed-item {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 8px 10px;
-  transition: background var(--transition), border-color var(--transition);
+  border: 0;
+  border-bottom: 1px solid var(--border-subtle, var(--border));
+  border-radius: 0;
+  padding: 9px 4px;
+  transition: background var(--transition);
 }
-.feed-item:hover { background: var(--bg-card-hover); }
+.feed-item:last-child { border-bottom: 0; }
+.feed-item:hover { background: var(--bg-row-hover); }
 .feed-item.fresh {
-  border-color: var(--primary);
   background: var(--primary-glow);
   animation: freshIn 0.35s ease-out;
 }

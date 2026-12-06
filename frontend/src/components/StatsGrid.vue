@@ -29,46 +29,41 @@ defineProps({
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 0;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 9px 14px;
-  margin-bottom: 14px;
+  gap: 8px;
+  margin-bottom: 16px;
   font-variant-numeric: tabular-nums;
 }
 .stat-group {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  padding: 0 18px;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 11px;
+  background: var(--bg-header, var(--bg-surface));
+  border: 1px solid var(--border-subtle, var(--border));
+  border-radius: 6px;
 }
-.stat-group:first-child { padding-left: 0; }
-.stat-group + .stat-group { border-left: 1px solid var(--border); }
 .group-label {
   color: var(--text-muted);
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 11.5px;
+  font-weight: 400;
 }
 .stat {
   color: var(--text-secondary);
-  font-size: 12.5px;
+  font-size: 12px;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 .stat b {
   color: var(--text-primary);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 .stat b.ok { color: var(--success); }
 .stat b.bad { color: var(--danger); }
 @media (max-width: 640px) {
-  .stats-bar { gap: 8px; }
-  .stat-group { flex-basis: 100%; padding: 0; }
-  .stat-group + .stat-group { border-left: 0; }
-  .group-label { width: 52px; }
+  .stats-bar { gap: 6px; }
+  .stat-group { flex: 1 1 auto; }
 }
 </style>

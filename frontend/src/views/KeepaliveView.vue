@@ -90,7 +90,7 @@ async function logout() { await auth.logout(); router.push('/login') }
 onMounted(load)
 </script>
 <style scoped>
-.keepalive-view { padding: 24px; max-width: 1440px; margin: 0 auto; }
+.keepalive-view { padding: 22px 20px 56px; max-width: 1180px; margin: 0 auto; }
 .keepalive-panel { padding-bottom: 18px; }
 .intro, .hint, .card-number, .empty-state { color: var(--text-muted); font-size: 13px; line-height: 1.6; }
 .intro { margin: 12px 0; }

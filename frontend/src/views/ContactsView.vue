@@ -251,7 +251,7 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.contacts-view { padding: 24px; max-width: 1440px; margin: 0 auto; }
+.contacts-view { padding: 22px 20px 56px; max-width: 1180px; margin: 0 auto; }
 .contacts-panel { padding-bottom: 18px; }
 .contact-grid {
   display: grid;
@@ -313,8 +313,8 @@ onMounted(async () => {
   cursor: pointer;
   transition: color var(--transition), background var(--transition);
 }
-.star-btn:hover { background: var(--bg-input); color: var(--warning, #f59e0b); }
-.star-btn.on { color: var(--warning, #f59e0b); }
+.star-btn:hover { background: var(--bg-input); color: var(--warning); }
+.star-btn.on { color: var(--warning); }
 .contact-phones { display: flex; flex-direction: column; gap: 6px; }
 .contact-phone-row {
   display: flex;

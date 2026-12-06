@@ -452,8 +452,8 @@ onUnmounted(() => { if (timer) clearInterval(timer) })
 </script>
 
 <style scoped>
-.messages-view { padding: 24px; max-width: 1440px; margin: 0 auto; }
-.muted { color: var(--text-muted, #94a3b8); }
+.messages-view { padding: 22px 20px 56px; max-width: 1180px; margin: 0 auto; }
+.muted { color: var(--text-muted); }
 .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 .tag { display: inline-block; padding: 2px 8px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 500; white-space: nowrap; }
 .tag.in { background: var(--success-glow); color: var(--success); }
@@ -487,7 +487,7 @@ onUnmounted(() => { if (timer) clearInterval(timer) })
   color: #ffffff;
 }
 
-.threads-layout { display: grid; grid-template-columns: minmax(260px, 360px) 1fr; min-height: 420px; }
+.threads-layout { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; min-height: 420px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
 .thread-list { border-right: 1px solid var(--border); overflow-y: auto; max-height: 62vh; }
 .thread-row {
   display: flex;

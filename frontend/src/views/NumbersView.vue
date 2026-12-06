@@ -79,7 +79,7 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.numbers-view { padding: 24px; max-width: 1440px; margin: 0 auto; }
+.numbers-view { padding: 22px 20px 56px; max-width: 1180px; margin: 0 auto; }
 @media (max-width: 640px) {
   .numbers-view { padding: 14px; }
 }
