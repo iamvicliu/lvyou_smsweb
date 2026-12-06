@@ -31,7 +31,7 @@ WORKDIR /app/frontend
 RUN npm install -g pnpm@10
 
 # 先复制依赖清单和锁文件（利用 Docker 缓存）。
-COPY frontend/package.json frontend/pnpm-lock.yaml ./
+COPY frontend/package.json frontend/pnpm-lock.yaml frontend/pnpm-workspace.yaml ./
 
 # 锁文件已重新生成并提交，Docker 构建必须使用 frozen-lockfile，确保镜像
 # 依赖与仓库锁文件完全一致。

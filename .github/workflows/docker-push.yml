@@ -19,6 +19,7 @@ env:
 
 jobs:
   build-and-push:
+    if: github.repository == 'lovexme/lvyou_smsweb'
     runs-on: ubuntu-latest
     permissions:
       contents: read

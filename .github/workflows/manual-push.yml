@@ -15,6 +15,7 @@ env:
 
 jobs:
   push-specific-version:
+    if: github.repository == 'lovexme/lvyou_smsweb'
     runs-on: ubuntu-latest
     permissions:
       contents: read

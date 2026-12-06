@@ -87,6 +87,8 @@
 
 ### 用 Docker（推荐）
 
+要让 ARM64 主机在主分支更新后自动部署，可参考 [N1 自动部署说明](./docs/auto-deploy.md)。
+
 ```bash
 git clone https://github.com/iamvicliu/lvyou_smsweb.git
 cd lvyou_smsweb
