@@ -1,12 +1,7 @@
 <template>
   <div class="login-container">
     <div class="login-box">
-      <div class="login-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="4" y="4" width="16" height="16" rx="3" />
-          <path d="M9 9h6M9 13h6M9 17h4" />
-        </svg>
-      </div>
+      <img class="login-logo" src="/favicon.svg?v=20261207" alt="" aria-hidden="true" />
       <h1 class="login-title">绿邮群控</h1>
       <p class="login-subtitle">请输入密码登录系统</p>
       <div class="login-form">
@@ -90,18 +85,13 @@ async function handleLogin() {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
-.login-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.login-logo {
+  display: block;
   width: 48px;
   height: 48px;
   margin: 0 auto 18px;
-  background: var(--primary);
-  border-radius: var(--radius-md);
-  color: var(--primary-fg);
+  border-radius: 12px;
 }
-.login-icon svg { width: 24px; height: 24px; }
 .login-title { font-size: 20px; font-weight: 600; margin-bottom: 6px; letter-spacing: -0.02em; color: var(--text-primary); }
 .login-subtitle { color: var(--text-muted); font-size: 13px; margin-bottom: 24px; }
 .login-form { display: flex; flex-direction: column; gap: 12px; }

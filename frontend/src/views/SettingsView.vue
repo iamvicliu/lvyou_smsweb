@@ -27,8 +27,7 @@
             <span class="setting-desc">切换深色 / 浅色主题</span>
           </div>
           <button class="theme-toggle" @click="toggleTheme">
-            <span class="theme-icon">{{ isDark ? '' : '☀️' }}</span>
-            <span>{{ isDark ? '深色' : '浅色' }}</span>
+            <span>{{ isDark ? '深色模式' : '浅色模式' }}</span>
           </button>
         </div>
         <div class="shortcut-grid">
@@ -328,7 +327,7 @@
     </div>
 
     <footer class="settings-foot">
-      绿邮群控系统 v5.2.0 · Vue 3 + Pinia · MIT
+      绿邮群控系统 v6.0.0 · Vue 3 + Pinia · MIT
     </footer>
   </div>
 </template>
@@ -1011,12 +1010,12 @@ select.cred-input { padding-right: 30px; }
 .cred-check { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary); }
 .cred-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .cred-state { font-size: 13px; color: var(--text-muted); }
-.cred-state.err { color: var(--danger, #e5484d); }
+.cred-state.err { color: var(--danger); }
 .cred-hint { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
 .push-health {
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
   margin-top: 10px; padding: 8px 10px;
-  background: var(--bg-surface);
+  background: var(--bg-input);
   border: 1px solid var(--border);
   border-radius: var(--radius-md); font-size: 12px; color: var(--text-muted);
   font-variant-numeric: tabular-nums;
@@ -1026,13 +1025,13 @@ select.cred-input { padding-right: 30px; }
 .push-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); }
 .push-dot.warn { background: var(--danger); }
 .mini-btn {
-  border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
-  border-radius: 6px; padding: 2px 8px; font-size: 12px; cursor: pointer;
+  border: 0; background: var(--bg-surface); color: var(--text);
+  border-radius: var(--radius-sm); padding: 3px 9px; font-size: 12px; cursor: pointer;
 }
-.mini-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+.mini-btn:hover:not(:disabled) { background: var(--bg-card-hover); }
 .mini-btn:disabled { opacity: 0.5; cursor: default; }
 .mini-btn.ghost { background: transparent; color: var(--text-muted); }
-.push-error { color: var(--danger, #e5484d); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.push-error { color: var(--danger); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 @media (max-width: 640px) {
   .settings-view { padding: 14px; }

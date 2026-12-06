@@ -1,12 +1,7 @@
 <template>
   <header class="header">
     <div class="header-left">
-      <div class="logo" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="4" y="4" width="16" height="16" rx="3" />
-          <path d="M9 9h6M9 13h6M9 17h4" />
-        </svg>
-      </div>
+      <img class="logo-img" src="/favicon.svg?v=20261207" alt="" aria-hidden="true" />
       <div class="header-title">
         <h1>绿邮群控</h1>
       </div>
@@ -89,26 +84,32 @@ const { masked, toggle } = usePrivacy()
   align-items: center;
   gap: 6px;
 }
+.logo-img {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
 .header-nav {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  padding: 3px;
+  gap: 3px;
+  padding: 4px;
   background: var(--bg-track);
   border-radius: 999px;
 }
 .nav-link {
-  height: 28px;
+  height: 26px;
   background: transparent;
-  color: var(--text-secondary);
-  border: 1px solid transparent;
+  color: var(--text-muted);
+  border: 0;
   border-radius: 999px;
-  padding: 0 13px;
-  font-size: 12.5px;
+  padding: 0 12px;
+  font-size: 12px;
   font-weight: 400;
   cursor: pointer;
   white-space: nowrap;
-  transition: color var(--transition), background-color var(--transition), border-color var(--transition);
+  transition: color var(--transition), background-color var(--transition);
 }
 .nav-link:hover:not(.active) {
   color: var(--text-primary);
@@ -116,14 +117,11 @@ const { masked, toggle } = usePrivacy()
 .nav-link.active {
   color: var(--text-primary);
   background: var(--bg-card);
-  border-color: var(--border);
   font-weight: 500;
-  box-shadow: var(--shadow-sm);
 }
 :global(.dark-theme) .nav-link.active {
   background: #27272c;
   color: #ffffff;
-  border-color: #383840;
 }
 .nav-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .header-btn.privacy-on {
