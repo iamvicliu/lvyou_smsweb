@@ -24,7 +24,7 @@
           title="只显示标了收藏的联系人"
           @click="onlyFavorite = !onlyFavorite"
         >只看收藏</button>
-        <button class="toolbar-btn" title="添加一个联系人和他的号码" @click="openCreate">添加联系人</button>
+        <button class="toolbar-btn active" title="添加一个联系人和他的号码" @click="openCreate">+ 添加联系人</button>
       </div>
 
       <div v-if="loadError" class="load-error" role="alert"><span>{{ loadError }}</span><button class="toolbar-btn" @click="reload">重试</button></div>
@@ -255,7 +255,7 @@ onMounted(async () => {
 .contacts-panel { padding-bottom: 18px; }
 .contact-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
   gap: 12px;
   padding: 2px 0 8px;
 }
@@ -267,28 +267,27 @@ onMounted(async () => {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--bg-card);
-  transition: border-color var(--transition), transform var(--transition);
+  transition: background-color var(--transition), border-color var(--transition);
 }
-.contact-card:hover { border-color: var(--border-light); }
+.contact-card:hover { background: var(--bg-row-hover); }
 .contact-head { display: flex; align-items: center; gap: 10px; }
 .contact-avatar {
   flex: none;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-track);
   color: var(--text-primary);
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 13.5px;
+  font-weight: 500;
 }
-.contact-title { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.contact-title { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
 .contact-title-name {
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 500;
   color: var(--text-primary);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -303,59 +302,71 @@ onMounted(async () => {
 }
 .star-btn {
   flex: none;
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border: none;
-  border-radius: 50%;
+  border-radius: 6px;
   background: none;
   color: var(--border-light);
-  font-size: 17px;
+  font-size: 15px;
   cursor: pointer;
   transition: color var(--transition), background var(--transition);
 }
-.star-btn:hover { background: var(--bg-input); color: var(--warning); }
+.star-btn:hover { background: var(--bg-track); color: var(--warning); }
 .star-btn.on { color: var(--warning); }
-.contact-phones { display: flex; flex-direction: column; gap: 6px; }
+.contact-phones {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border-subtle, var(--border));
+  border-bottom: 1px solid var(--border-subtle, var(--border));
+}
 .contact-phone-row {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--text-secondary);
 }
 .phone-tag {
   flex: none;
   min-width: 34px;
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: var(--bg-input);
-  color: var(--text-muted);
-  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--bg-track);
+  color: var(--text-secondary);
+  font-size: 10.5px;
   text-align: center;
 }
 .copy-btn {
   margin-left: auto;
-  padding: 2px 8px;
-  border: 1px solid transparent;
+  padding: 2px 7px;
+  border: 0;
   border-radius: var(--radius-sm);
-  background: none;
+  background: transparent;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 11.5px;
   cursor: pointer;
 }
-.copy-btn:hover { color: var(--primary); border-color: var(--border); }
+.copy-btn:hover { color: var(--text-primary); background: var(--bg-surface); }
 .contact-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   margin-top: auto;
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
 }
 .contact-spacer { flex: 1; }
-.contact-actions .mini { padding: 4px 10px; font-size: 12px; }
-.contact-actions .danger { color: var(--danger); }
-.contact-actions .danger:hover { border-color: var(--danger); }
+.contact-actions .mini {
+  height: 26px;
+  padding: 0 9px;
+  font-size: 11.5px;
+  border-color: transparent;
+  background: var(--bg-surface);
+}
+.contact-actions .mini:hover { background: var(--bg-card-hover); }
+.contact-actions .danger { color: var(--danger); background: transparent; }
+.contact-actions .danger:hover { background: var(--danger-glow); }
 @media (max-width: 640px) {
   .contacts-view { padding: 14px; }
   .contact-grid { grid-template-columns: 1fr; padding: 2px 0 8px; }

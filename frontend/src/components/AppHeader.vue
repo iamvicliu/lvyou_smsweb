@@ -4,6 +4,7 @@
       <img class="logo-img" src="/favicon.svg?v=20261207" alt="" aria-hidden="true" />
       <div class="header-title">
         <h1>绿邮群控</h1>
+        <span class="ver-pill" :title="buildTooltip">v{{ appVersion }} · {{ buildTag }}</span>
       </div>
     </div>
     <nav class="header-nav" aria-label="主导航">
@@ -75,6 +76,11 @@ const emit = defineEmits(['scan', 'refresh', 'logout', 'toggle-theme', 'open-set
 const route = useRoute()
 const router = useRouter()
 const { masked, toggle } = usePrivacy()
+const appVersion = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '6.0.0'
+const buildTime = typeof __BUILD_TIME__ !== 'undefined' ? __BUILD_TIME__ : ''
+const gitSha = typeof __GIT_SHA__ !== 'undefined' ? __GIT_SHA__ : ''
+const buildTag = gitSha || buildTime
+const buildTooltip = `版本 v${appVersion}${buildTime ? ' · 构建于 ' + buildTime : ''}${gitSha ? ' · ' + gitSha : ''}`
 </script>
 
 <style scoped>
@@ -89,6 +95,22 @@ const { masked, toggle } = usePrivacy()
   height: 24px;
   border-radius: 6px;
   flex-shrink: 0;
+}
+.header-title {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+.ver-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  line-height: 1;
+  color: var(--text-muted);
+  background: var(--bg-track);
+  padding: 3px 6px;
+  border-radius: 5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .header-nav {
   display: inline-flex;

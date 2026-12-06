@@ -130,39 +130,42 @@ function submit() {
 
 <style scoped>
 .field { display: flex; flex-direction: column; gap: 6px; }
-.field > label { font-size: 12px; color: var(--text-secondary); }
+.field > label { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+.field .form-input { height: 32px; padding: 0 10px; font-size: 12.5px; background: var(--bg-input); }
+.field .form-input:focus { background: var(--bg-card); }
 .phone-row { display: flex; align-items: center; gap: 8px; }
 .phone-row .form-input { flex: 1; min-width: 0; }
-.label-select { width: 100px; flex: none; padding: 10px 30px 10px 10px; }
+.label-select { width: 92px; flex: none; height: 32px; padding: 0 26px 0 10px; font-size: 12.5px; }
 .row-remove {
   flex: none;
-  width: 30px;
-  height: 30px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--bg-card);
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
   color: var(--text-muted);
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1;
   cursor: pointer;
 }
-.row-remove:hover { color: var(--danger); border-color: var(--danger); }
+.row-remove:hover { color: var(--danger); background: var(--danger-glow); }
 .add-row {
   align-self: flex-start;
-  padding: 6px 12px;
-  border: 1px dashed var(--border);
-  border-radius: var(--radius-md);
+  height: 28px;
+  padding: 0 11px;
+  border: 1px dashed var(--border-light);
+  border-radius: var(--radius-sm);
   background: none;
   color: var(--text-secondary);
   font-size: 12px;
   cursor: pointer;
 }
-.add-row:hover { color: var(--primary); border-color: var(--primary); }
+.add-row:hover { color: var(--text-primary); border-color: var(--primary); }
 .fav-row {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--text-secondary);
   cursor: pointer;
 }

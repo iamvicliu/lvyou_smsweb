@@ -327,7 +327,7 @@
     </div>
 
     <footer class="settings-foot">
-      绿邮群控系统 v6.0.0 · Vue 3 + Pinia · MIT
+      绿邮群控系统 v{{ appVersion }} · 构建 {{ buildLabel }} · Vue 3 + Pinia · MIT
     </footer>
   </div>
 </template>
@@ -363,6 +363,8 @@ const router = useRouter()
 const authStore = useAuthStore()
 const devicesStore = useDevicesStore()
 const settingsDevices = ref([])
+const appVersion = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '6.0.0'
+const buildLabel = [typeof __BUILD_TIME__ !== 'undefined' ? __BUILD_TIME__ : '', typeof __GIT_SHA__ !== 'undefined' ? __GIT_SHA__ : ''].filter(Boolean).join(' · ') || 'local'
 
 const { isDark, toggleTheme } = useTheme()
 const { refresh, startScanAdd } = useDeviceActions()
