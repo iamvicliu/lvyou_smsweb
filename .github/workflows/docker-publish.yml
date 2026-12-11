@@ -52,7 +52,7 @@ jobs:
       - name: 检查镜像能否启动
         run: |
           docker run --detach --name lvyou-smoke --network none \
-            -e BMAUTOSCAN=0 "$IMAGE:$GITHUB_SHA"
+            -e BMAUTOSCAN=0 -e BMUIPASS=ci-smoke-test-only "$IMAGE:$GITHUB_SHA"
           for attempt in {1..20}; do
             if docker exec lvyou-smoke curl -fsS --max-time 2 http://127.0.0.1:8000/api/health \
                  | jq -e '.status == "ok" and .db == "ok"' >/dev/null && \
