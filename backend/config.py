@@ -27,8 +27,9 @@ UIUSER            = os.environ.get("BMUIUSER", "admin")
 # admin/admin login. Combined with validate_startup_security() in
 # backend.security, the server refuses to start unless BMUIPASS is
 # explicitly set to a non-default value (override with
-# BMINSECURE_DEFAULT_PASSWORD=1 for local development).
-UIPASS            = os.environ.get("BMUIPASS", "admin")
+# BMINSECURE_DEFAULT_PASSWORD=1 or ALLOW_DEFAULT_PASSWORD=true for local dev).
+_ALLOW_DEFAULT_PASS = _env_truthy("BMINSECURE_DEFAULT_PASSWORD") or _env_truthy("ALLOW_DEFAULT_PASSWORD")
+UIPASS            = os.environ.get("BMUIPASS", "") or (DEFAULTPASS if _ALLOW_DEFAULT_PASS else "")
 # A logged-in browser session used to expire after a fixed 2 hours with no
 # renewal, which is easy to mistake for "the login breaks". Keep the lifetime
 # configurable, but default to 30 days for a self-hosted panel and slide the

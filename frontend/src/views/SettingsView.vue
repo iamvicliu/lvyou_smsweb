@@ -146,7 +146,7 @@
               <span class="setting-desc">
                 {{ recTokenConfigured ? '已生成专用上传令牌（' + recTokenHint + '）' : '尚未生成上传令牌' }}
                 · 已存 {{ recCount }} 条 / {{ formatSize(recBytes) }}
-                · {{ recFfmpeg ? 'MP3 转码可用' : '容器缺少 ffmpeg，只能播放 AMR' }}
+                · {{ recFfmpeg ? 'MP3 转码可用' : '暂不支持 MP3 转码，当前仅支持原格式播放' }}
               </span>
             </div>
             <button class="theme-toggle" :disabled="recBusy" @click="applyRecordingUrls">
@@ -154,8 +154,8 @@
             </button>
           </div>
           <p class="cred-hint">
-            下发会把录音上传地址写入每块板子的 telRecUrl，并打开 695/696 上报；
-            通话结束后面板自动收下 AMR 并转成 MP3。令牌写在地址里，不需要额外登录。
+            下发会自动为每块板子配置录音上传地址并开启录音回传；
+            通话结束后面板自动接收录音并转换为 MP3，无需额外登录。
           </p>
           <div class="cred-actions">
             <button class="theme-toggle" @click="router.push('/calls')">
@@ -292,10 +292,10 @@
         <div class="cred-form">
           <div class="setting-item">
             <div class="setting-info">
-              <span class="setting-label">209 自动重启卡槽</span>
+              <span class="setting-label">SIM 异常自动重启卡槽</span>
               <span class="setting-desc">
-                板子报 SIM 初始化失败（209）时先观察 30 秒，期间恢复就取消；
-                观察期满只做一次 stat 确认，确认仍异常才重启对应卡槽。
+                板子检测到 SIM 初始化失败时先观察 30 秒，期间恢复就取消；
+                观察期满会再核对一次状态，确认仍异常才重启对应卡槽。
                 同一台设备 24 小时内最多自动重启一次，观察和取消不推送。
               </span>
             </div>
@@ -313,7 +313,7 @@
             </div>
           </div>
           <p class="cred-hint">
-            冷却时间按设备计算，收到 204（卡就绪）即清零。仅“已重启 / 已恢复 / 需人工”会推送到 Bark 与钉钉。
+            冷却时间按设备计算，卡恢复就绪后自动清零。仅“已重启 / 已恢复 / 需人工”会推送到 Bark 与钉钉。
           </p>
           <div class="cred-actions">
             <button class="theme-toggle" :disabled="guardBusy" @click="loadGuard">
@@ -327,7 +327,7 @@
     </div>
 
     <footer class="settings-foot">
-      绿邮群控系统 v{{ appVersion }} · 构建 {{ buildLabel }} · Vue 3 + Pinia · MIT
+      绿邮群控系统 v{{ appVersion }} · 构建 {{ buildLabel }}
     </footer>
   </div>
 </template>

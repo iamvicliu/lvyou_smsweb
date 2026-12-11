@@ -138,31 +138,99 @@ do_change_password() {
     return 1
   fi
 
-  # FIX(N8): rewrite the config file atomically via awk instead of sed so that
-  # passwords containing shell/regex meta characters (/ & " \ $ ' newline) do
-  # not corrupt the config or break the sed expression.
+  # FIX(N8/Security): rewrite config and systemd unit files atomically via
+  # ENVIRON (not awk -v or sed) so passwords with special characters (/ & " \ $ ')
+  # never corrupt files, and ensure systemd BMUIPASS + SQLite sessions stay in sync.
+  local escaped_shell_pass escaped_unit_pass
+  escaped_shell_pass="${pass1//\\/\\\\}"
+  escaped_shell_pass="${escaped_shell_pass//\"/\\\"}"
+  escaped_shell_pass="${escaped_shell_pass//\$/\\\$}"
+  escaped_shell_pass="${escaped_shell_pass//\`/\\\`}"
+
   local tmp_file
   tmp_file="$(mktemp)"
   if [[ -f "${CONFIG_FILE}" ]]; then
-    awk -v new_pass="${pass1}" '
-      BEGIN { written = 0 }
-      /^UIPASS=/ { printf "UIPASS=\"%s\"\n", new_pass; written = 1; next }
+    NEW_PASS="${escaped_shell_pass}" awk '
+      BEGIN { written = 0; p = ENVIRON["NEW_PASS"] }
+      /^UIPASS=/ { printf "UIPASS=\"%s\"\n", p; written = 1; next }
       { print }
-      END { if (!written) printf "UIPASS=\"%s\"\n", new_pass }
+      END { if (!written) printf "UIPASS=\"%s\"\n", p }
     ' "${CONFIG_FILE}" > "${tmp_file}"
   else
-    printf 'UIPASS="%s"\n' "${pass1}" > "${tmp_file}"
+    printf 'UIPASS="%s"\n' "${escaped_shell_pass}" > "${tmp_file}"
   fi
   chmod --reference="${CONFIG_FILE}" "${tmp_file}" 2>/dev/null || chmod 600 "${tmp_file}"
   mv -f "${tmp_file}" "${CONFIG_FILE}"
+
+  # 同步更新 systemd 服务文件中的 BMUIPASS，避免重启后仍沿用旧密码
+  escaped_unit_pass="${pass1//\\/\\\\}"
+  escaped_unit_pass="${escaped_unit_pass//\"/\\\"}"
+  local unit unit_path tmp_unit updated_units=0
+  for unit in "${SERVICE_NAME_V4}" "${SERVICE_NAME_V6}"; do
+    unit_path="/etc/systemd/system/${unit}.service"
+    if [[ -f "${unit_path}" ]]; then
+      tmp_unit="$(mktemp)"
+      NEW_PASS="${escaped_unit_pass}" awk '
+        BEGIN { written = 0; in_service = 0; p = ENVIRON["NEW_PASS"] }
+        /^\[Service\]$/ { in_service = 1; print; next }
+        /^\[.*\]$/ {
+          if (in_service && !written) {
+            printf "Environment=\"BMUIPASS=%s\"\n", p
+            written = 1
+          }
+          in_service = 0
+          print
+          next
+        }
+        in_service && /^Environment=(")?BMUIPASS=/ {
+          printf "Environment=\"BMUIPASS=%s\"\n", p
+          written = 1
+          next
+        }
+        { print }
+        END {
+          if (!written) printf "Environment=\"BMUIPASS=%s\"\n", p
+        }
+      ' "${unit_path}" > "${tmp_unit}"
+      chmod --reference="${unit_path}" "${tmp_unit}" 2>/dev/null || chmod 600 "${tmp_unit}"
+      mv -f "${tmp_unit}" "${unit_path}"
+      updated_units=1
+    fi
+  done
+  if [[ "${updated_units}" -eq 1 ]]; then
+    systemctl daemon-reload
+  fi
+
+  # 清理所有已签发的旧登录会话，强制使用新密码重新登录
+  local db_file="${APPDIR}/data/data.db"
+  local py_bin=""
+  if [[ -x "${APPDIR}/venv/bin/python" ]]; then
+    py_bin="${APPDIR}/venv/bin/python"
+  elif command -v python3 >/dev/null 2>&1; then
+    py_bin="python3"
+  fi
+  if [[ -f "${db_file}" && -n "${py_bin}" ]]; then
+    "${py_bin}" -c '
+import sqlite3, sys
+conn = sqlite3.connect(sys.argv[1], timeout=5)
+try:
+    conn.execute("DELETE FROM auth_tokens")
+    conn.commit()
+finally:
+    conn.close()
+' "${db_file}" 2>/dev/null && log_info "已清理所有旧登录会话" || log_warn "清理旧登录会话失败，请手动检查数据库"
+  fi
+
   log_info "密码已更新"
 
-  printf '是否重启服务使配置生效? (Y/n): '
+  printf '是否重启服务使新密码立即生效? (Y/n): '
   read -r confirm
   confirm="${confirm:-Y}"
   if [[ "${confirm}" =~ ^[Yy] ]]; then
     systemctl restart "${SERVICE_NAME_V4}" "${SERVICE_NAME_V6}"
-    log_info "服务已重启"
+    log_info "服务已重启，新密码已生效"
+  else
+    log_warn "尚未重启服务，重启前旧密码仍可能有效，请尽快执行 lvyou restart"
   fi
 }
 

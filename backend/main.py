@@ -298,6 +298,8 @@ def _require_token(request: Request) -> Dict[str, Any]:
 
 
 def _check_login_credentials(username: str, password: str) -> bool:
+    if not UIPASS:
+        return False
     return hmac.compare_digest(username, UIUSER) and hmac.compare_digest(password, UIPASS)
 
 

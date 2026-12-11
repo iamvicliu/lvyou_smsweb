@@ -227,6 +227,25 @@ def is_device_ip_allowed(ip: str) -> bool:
     return False
 
 
+def is_scan_cidr_allowed(net: IPv4Network) -> bool:
+    """Enforce the same two-layer SSRF allow-list on IPv4 scan CIDRs.
+
+    1. Target network must be RFC1918 private (never loopback, link-local,
+       multicast, unspecified, reserved, or public routable space).
+    2. When the host has discovered local IPv4 networks, the scan CIDR must
+       be contained within one of those attached local subnets.
+    """
+    if (net.is_loopback or net.is_link_local or net.is_multicast
+            or net.is_unspecified or net.is_reserved):
+        return False
+    if not net.is_private:
+        return False
+    nets = local_ipv4_networks()
+    if not nets:
+        return True
+    return any(net.subnet_of(local_net) for local_net in nets)
+
+
 def get_arp_table() -> Dict[str, str]:
     out: Dict[str, str] = {}
     try:
@@ -342,18 +361,20 @@ def validate_startup_security() -> None:
     This guard is what makes the documented ``BMUIPASS`` requirement actually
     enforceable -- without it, an unset env var silently falls back to
     admin/admin, which is exactly the regression that prompted this fix."""
-    if (not UIPASS or UIPASS == "admin") and not env_truthy("BMINSECURE_DEFAULT_PASSWORD"):
-        if UIPASS == "admin":
-            import logging
-            logging.getLogger("board-manager").warning(
-                "⚠️  BMUIPASS 使用默认值 'admin'，建议设置强密码: BMUIPASS=<strong password>"
-            )
-        else:
-            raise RuntimeError(
-                "BMUIPASS must be set before starting. "
-                "Set BMUIPASS=<strong password> (or BMINSECURE_DEFAULT_PASSWORD=1 for "
-                "local development only)."
-            )
+    allow_insecure = (
+        env_truthy("BMINSECURE_DEFAULT_PASSWORD")
+        or env_truthy("ALLOW_DEFAULT_PASSWORD")
+    )
+    if (not UIPASS or UIPASS == "admin") and not allow_insecure:
+        raise RuntimeError(
+            "BMUIPASS must be set to a non-default password before starting. "
+            "Set BMUIPASS=<strong password> (or BMINSECURE_DEFAULT_PASSWORD=1 / "
+            "ALLOW_DEFAULT_PASSWORD=true for local development only)."
+        )
+    if UIPASS == "admin" and allow_insecure:
+        logger.warning(
+            "⚠️  BMUIPASS 使用默认值 'admin'（已通过兼容开关显式允许），生产环境请务必设置强密码"
+        )
     # FIX(P2#1): SameSite=None is rejected by every modern browser unless
     # the cookie is also Secure. Catch this misconfiguration at startup
     # rather than silently dropping the auth cookie at request time.

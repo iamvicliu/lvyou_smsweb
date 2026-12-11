@@ -23,6 +23,7 @@ import {
   setDeviceGroup
 } from '../api/endpoints'
 import { displayName } from '../utils/format'
+import { formatApiError } from '../api/client'
 import { useNoticeStore } from './notice'
 
 const DEFAULT_PAGE_SIZE = 100
@@ -89,7 +90,7 @@ export const useDevicesStore = defineStore('devices', () => {
   const filteredNumbers = computed(() => numbers.value)
 
   function _detail(e, fallback) {
-    return (e && e.response && e.response.data && e.response.data.detail) || fallback
+    return formatApiError(e, fallback)
   }
 
   async function refresh({ silent = false } = {}) {

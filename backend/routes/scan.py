@@ -17,6 +17,7 @@ from pydantic import BaseModel
 
 from backend.config import CIDRFALLBACKLIMIT, SCAN_TTL
 from backend.db import SessionLocal
+from backend.security import is_device_ip_allowed, is_scan_cidr_allowed
 from backend.settings_store import get_device_credentials
 
 logger = logging.getLogger("board-manager")
@@ -150,6 +151,10 @@ def _scan_worker(cidr: str, group: Optional[str], user: str, password: str, stat
     try:
         state.set_status("scanning", "解析网段...")
         net = ip_network(cidr, strict=False)
+        if not isinstance(net, IPv4Network) or not is_scan_cidr_allowed(net):
+            logger.warning("blocked scan worker for non-whitelisted cidr: %s", cidr)
+            state.set_status("error", "扫描网段不在允许的内网范围内")
+            return
 
         state.set_progress("预热邻居...")
         _prewarm_neighbors(net)
@@ -159,7 +164,7 @@ def _scan_worker(cidr: str, group: Optional[str], user: str, password: str, stat
         iplist: List[str] = []
         arp_ips = [ip for ip in arptable if _safe_ip_in_net(ip, net)]
         for ip in arp_ips + [str(host) for host in islice(net.hosts(), CIDRFALLBACKLIMIT)]:
-            if ip not in seen:
+            if ip not in seen and is_device_ip_allowed(ip):
                 seen.add(ip)
                 iplist.append(ip)
             if len(iplist) >= CIDRFALLBACKLIMIT:
@@ -256,6 +261,9 @@ def _submit_scan(cidr: Optional[str], group: Optional[str], user: str, password:
             raise ValueError("only IPv4 supported")
     except Exception as exc:
         raise HTTPException(status_code=400, detail=f"无效的网段: {exc}")
+    if not is_scan_cidr_allowed(net):
+        logger.warning("blocked scan request for non-whitelisted cidr: %s", cidr)
+        raise HTTPException(status_code=400, detail="扫描网段不在允许的内网范围内")
     scan_id = _uuid.uuid4().hex[:12]
     state = ScanState()
     state.set_cidr(cidr)
