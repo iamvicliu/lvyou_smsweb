@@ -26,7 +26,7 @@ export function prettyTime(ts) {
 export function simLabel(slot, number) {
   const label = '卡' + (String(slot || '').slice(-1) === '2' ? '2' : '1')
   const digits = String(number || '').replace(/[^0-9+]/g, '')
-  return digits ? `${label} · ${digits}` : label
+  return digits ? `${label} · ${maskText(digits)}` : label
 }
 
 // The board's SIM status string usually carries the signal at the end

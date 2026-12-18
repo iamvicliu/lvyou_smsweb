@@ -154,7 +154,7 @@
             <span class="thread-main">
               <span v-if="contactName(t.phone)" class="contact-name">{{ contactName(t.phone) }}</span>
               <span class="thread-phone mono">{{ maskText(t.phone || '未知号码') }}</span>
-              <span class="thread-preview">{{ t.last_content || '-' }}</span>
+              <span class="thread-preview">{{ maskText(t.last_content || '-') }}</span>
             </span>
             <span class="thread-side">
               <span class="thread-time">{{ t.last_time }}</span>
@@ -182,7 +182,7 @@
               :class="m.direction === 'received' ? 'in' : 'out'"
             >
               <div class="bubble-meta">{{ m.sms_time }} · {{ m.device_name }} · {{ maskText(simLabel(m.sim_slot, m.sim_number)) }}</div>
-              <div class="bubble">{{ m.content }}</div>
+              <div class="bubble"><SmsContent :content="m.content" /></div>
             </div>
             <div v-if="threadError" class="load-error" role="alert"><span>{{ threadError }}</span><button class="toolbar-btn" @click="openThread(activePhone)">重试</button></div>
             <div v-else-if="!threadItems.length" class="empty-row">

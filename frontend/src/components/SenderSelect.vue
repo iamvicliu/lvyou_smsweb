@@ -84,7 +84,7 @@ const slotOptions = computed(() => {
       number: entry?.number || '',
       label: `卡${slot}`,
       title: entry
-        ? `${entry.number}${operatorLabel(entry.operator) ? ' · ' + operatorLabel(entry.operator) : ''}`
+        ? `${maskText(entry.number)}${operatorLabel(entry.operator) ? ' · ' + operatorLabel(entry.operator) : ''}`
         : `卡槽 ${slot} 没有登记号码`
     }
   })
